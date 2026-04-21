@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<!-- saved from url=(0136)https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html -->
+<html lang="en" data-content_root="../../../" data-mode="auto" data-theme="light" class="fontawesome-i2svg-active fontawesome-i2svg-complete"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <style type="text/css">:host,:root{--fa-font-solid:normal 900 1em/1 "Font Awesome 6 Solid";--fa-font-regular:normal 400 1em/1 "Font Awesome 6 Regular";--fa-font-light:normal 300 1em/1 "Font Awesome 6 Light";--fa-font-thin:normal 100 1em/1 "Font Awesome 6 Thin";--fa-font-duotone:normal 900 1em/1 "Font Awesome 6 Duotone";--fa-font-sharp-solid:normal 900 1em/1 "Font Awesome 6 Sharp";--fa-font-sharp-regular:normal 400 1em/1 "Font Awesome 6 Sharp";--fa-font-sharp-light:normal 300 1em/1 "Font Awesome 6 Sharp";--fa-font-sharp-thin:normal 100 1em/1 "Font Awesome 6 Sharp";--fa-font-brands:normal 400 1em/1 "Font Awesome 6 Brands"}svg:not(:host).svg-inline--fa,svg:not(:root).svg-inline--fa{overflow:visible;box-sizing:content-box}.svg-inline--fa{display:var(--fa-display,inline-block);height:1em;overflow:visible;vertical-align:-.125em}.svg-inline--fa.fa-2xs{vertical-align:.1em}.svg-inline--fa.fa-xs{vertical-align:0}.svg-inline--fa.fa-sm{vertical-align:-.0714285705em}.svg-inline--fa.fa-lg{vertical-align:-.2em}.svg-inline--fa.fa-xl{vertical-align:-.25em}.svg-inline--fa.fa-2xl{vertical-align:-.3125em}.svg-inline--fa.fa-pull-left{margin-right:var(--fa-pull-margin,.3em);width:auto}.svg-inline--fa.fa-pull-right{margin-left:var(--fa-pull-margin,.3em);width:auto}.svg-inline--fa.fa-li{width:var(--fa-li-width,2em);top:.25em}.svg-inline--fa.fa-fw{width:var(--fa-fw-width,1.25em)}.fa-layers svg.svg-inline--fa{bottom:0;left:0;margin:auto;position:absolute;right:0;top:0}.fa-layers-counter,.fa-layers-text{display:inline-block;position:absolute;text-align:center}.fa-layers{display:inline-block;height:1em;position:relative;text-align:center;vertical-align:-.125em;width:1em}.fa-layers svg.svg-inline--fa{-webkit-transform-origin:center center;transform-origin:center center}.fa-layers-text{left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);-webkit-transform-origin:center center;transform-origin:center center}.fa-layers-counter{background-color:var(--fa-counter-background-color,#ff253a);border-radius:var(--fa-counter-border-radius,1em);box-sizing:border-box;color:var(--fa-inverse,#fff);line-height:var(--fa-counter-line-height,1);max-width:var(--fa-counter-max-width,5em);min-width:var(--fa-counter-min-width,1.5em);overflow:hidden;padding:var(--fa-counter-padding,.25em .5em);right:var(--fa-right,0);text-overflow:ellipsis;top:var(--fa-top,0);-webkit-transform:scale(var(--fa-counter-scale,.25));transform:scale(var(--fa-counter-scale,.25));-webkit-transform-origin:top right;transform-origin:top right}.fa-layers-bottom-right{bottom:var(--fa-bottom,0);right:var(--fa-right,0);top:auto;-webkit-transform:scale(var(--fa-layers-scale,.25));transform:scale(var(--fa-layers-scale,.25));-webkit-transform-origin:bottom right;transform-origin:bottom right}.fa-layers-bottom-left{bottom:var(--fa-bottom,0);left:var(--fa-left,0);right:auto;top:auto;-webkit-transform:scale(var(--fa-layers-scale,.25));transform:scale(var(--fa-layers-scale,.25));-webkit-transform-origin:bottom left;transform-origin:bottom left}.fa-layers-top-right{top:var(--fa-top,0);right:var(--fa-right,0);-webkit-transform:scale(var(--fa-layers-scale,.25));transform:scale(var(--fa-layers-scale,.25));-webkit-transform-origin:top right;transform-origin:top right}.fa-layers-top-left{left:var(--fa-left,0);right:auto;top:var(--fa-top,0);-webkit-transform:scale(var(--fa-layers-scale,.25));transform:scale(var(--fa-layers-scale,.25));-webkit-transform-origin:top left;transform-origin:top left}.fa-1x{font-size:1em}.fa-2x{font-size:2em}.fa-3x{font-size:3em}.fa-4x{font-size:4em}.fa-5x{font-size:5em}.fa-6x{font-size:6em}.fa-7x{font-size:7em}.fa-8x{font-size:8em}.fa-9x{font-size:9em}.fa-10x{font-size:10em}.fa-2xs{font-size:.625em;line-height:.1em;vertical-align:.225em}.fa-xs{font-size:.75em;line-height:.0833333337em;vertical-align:.125em}.fa-sm{font-size:.875em;line-height:.0714285718em;vertical-align:.0535714295em}.fa-lg{font-size:1.25em;line-height:.05em;vertical-align:-.075em}.fa-xl{font-size:1.5em;line-height:.0416666682em;vertical-align:-.125em}.fa-2xl{font-size:2em;line-height:.03125em;vertical-align:-.1875em}.fa-fw{text-align:center;width:1.25em}.fa-ul{list-style-type:none;margin-left:var(--fa-li-margin,2.5em);padding-left:0}.fa-ul>li{position:relative}.fa-li{left:calc(var(--fa-li-width,2em) * -1);position:absolute;text-align:center;width:var(--fa-li-width,2em);line-height:inherit}.fa-border{border-color:var(--fa-border-color,#eee);border-radius:var(--fa-border-radius,.1em);border-style:var(--fa-border-style,solid);border-width:var(--fa-border-width,.08em);padding:var(--fa-border-padding,.2em .25em .15em)}.fa-pull-left{float:left;margin-right:var(--fa-pull-margin,.3em)}.fa-pull-right{float:right;margin-left:var(--fa-pull-margin,.3em)}.fa-beat{-webkit-animation-name:fa-beat;animation-name:fa-beat;-webkit-animation-delay:var(--fa-animation-delay,0s);animation-delay:var(--fa-animation-delay,0s);-webkit-animation-direction:var(--fa-animation-direction,normal);animation-direction:var(--fa-animation-direction,normal);-webkit-animation-duration:var(--fa-animation-duration,1s);animation-duration:var(--fa-animation-duration,1s);-webkit-animation-iteration-count:var(--fa-animation-iteration-count,infinite);animation-iteration-count:var(--fa-animation-iteration-count,infinite);-webkit-animation-timing-function:var(--fa-animation-timing,ease-in-out);animation-timing-function:var(--fa-animation-timing,ease-in-out)}.fa-bounce{-webkit-animation-name:fa-bounce;animation-name:fa-bounce;-webkit-animation-delay:var(--fa-animation-delay,0s);animation-delay:var(--fa-animation-delay,0s);-webkit-animation-direction:var(--fa-animation-direction,normal);animation-direction:var(--fa-animation-direction,normal);-webkit-animation-duration:var(--fa-animation-duration,1s);animation-duration:var(--fa-animation-duration,1s);-webkit-animation-iteration-count:var(--fa-animation-iteration-count,infinite);animation-iteration-count:var(--fa-animation-iteration-count,infinite);-webkit-animation-timing-function:var(--fa-animation-timing,cubic-bezier(.28,.84,.42,1));animation-timing-function:var(--fa-animation-timing,cubic-bezier(.28,.84,.42,1))}.fa-fade{-webkit-animation-name:fa-fade;animation-name:fa-fade;-webkit-animation-delay:var(--fa-animation-delay,0s);animation-delay:var(--fa-animation-delay,0s);-webkit-animation-direction:var(--fa-animation-direction,normal);animation-direction:var(--fa-animation-direction,normal);-webkit-animation-duration:var(--fa-animation-duration,1s);animation-duration:var(--fa-animation-duration,1s);-webkit-animation-iteration-count:var(--fa-animation-iteration-count,infinite);animation-iteration-count:var(--fa-animation-iteration-count,infinite);-webkit-animation-timing-function:var(--fa-animation-timing,cubic-bezier(.4,0,.6,1));animation-timing-function:var(--fa-animation-timing,cubic-bezier(.4,0,.6,1))}.fa-beat-fade{-webkit-animation-name:fa-beat-fade;animation-name:fa-beat-fade;-webkit-animation-delay:var(--fa-animation-delay,0s);animation-delay:var(--fa-animation-delay,0s);-webkit-animation-direction:var(--fa-animation-direction,normal);animation-direction:var(--fa-animation-direction,normal);-webkit-animation-duration:var(--fa-animation-duration,1s);animation-duration:var(--fa-animation-duration,1s);-webkit-animation-iteration-count:var(--fa-animation-iteration-count,infinite);animation-iteration-count:var(--fa-animation-iteration-count,infinite);-webkit-animation-timing-function:var(--fa-animation-timing,cubic-bezier(.4,0,.6,1));animation-timing-function:var(--fa-animation-timing,cubic-bezier(.4,0,.6,1))}.fa-flip{-webkit-animation-name:fa-flip;animation-name:fa-flip;-webkit-animation-delay:var(--fa-animation-delay,0s);animation-delay:var(--fa-animation-delay,0s);-webkit-animation-direction:var(--fa-animation-direction,normal);animation-direction:var(--fa-animation-direction,normal);-webkit-animation-duration:var(--fa-animation-duration,1s);animation-duration:var(--fa-animation-duration,1s);-webkit-animation-iteration-count:var(--fa-animation-iteration-count,infinite);animation-iteration-count:var(--fa-animation-iteration-count,infinite);-webkit-animation-timing-function:var(--fa-animation-timing,ease-in-out);animation-timing-function:var(--fa-animation-timing,ease-in-out)}.fa-shake{-webkit-animation-name:fa-shake;animation-name:fa-shake;-webkit-animation-delay:var(--fa-animation-delay,0s);animation-delay:var(--fa-animation-delay,0s);-webkit-animation-direction:var(--fa-animation-direction,normal);animation-direction:var(--fa-animation-direction,normal);-webkit-animation-duration:var(--fa-animation-duration,1s);animation-duration:var(--fa-animation-duration,1s);-webkit-animation-iteration-count:var(--fa-animation-iteration-count,infinite);animation-iteration-count:var(--fa-animation-iteration-count,infinite);-webkit-animation-timing-function:var(--fa-animation-timing,linear);animation-timing-function:var(--fa-animation-timing,linear)}.fa-spin{-webkit-animation-name:fa-spin;animation-name:fa-spin;-webkit-animation-delay:var(--fa-animation-delay,0s);animation-delay:var(--fa-animation-delay,0s);-webkit-animation-direction:var(--fa-animation-direction,normal);animation-direction:var(--fa-animation-direction,normal);-webkit-animation-duration:var(--fa-animation-duration,2s);animation-duration:var(--fa-animation-duration,2s);-webkit-animation-iteration-count:var(--fa-animation-iteration-count,infinite);animation-iteration-count:var(--fa-animation-iteration-count,infinite);-webkit-animation-timing-function:var(--fa-animation-timing,linear);animation-timing-function:var(--fa-animation-timing,linear)}.fa-spin-reverse{--fa-animation-direction:reverse}.fa-pulse,.fa-spin-pulse{-webkit-animation-name:fa-spin;animation-name:fa-spin;-webkit-animation-direction:var(--fa-animation-direction,normal);animation-direction:var(--fa-animation-direction,normal);-webkit-animation-duration:var(--fa-animation-duration,1s);animation-duration:var(--fa-animation-duration,1s);-webkit-animation-iteration-count:var(--fa-animation-iteration-count,infinite);animation-iteration-count:var(--fa-animation-iteration-count,infinite);-webkit-animation-timing-function:var(--fa-animation-timing,steps(8));animation-timing-function:var(--fa-animation-timing,steps(8))}@media (prefers-reduced-motion:reduce){.fa-beat,.fa-beat-fade,.fa-bounce,.fa-fade,.fa-flip,.fa-pulse,.fa-shake,.fa-spin,.fa-spin-pulse{-webkit-animation-delay:-1ms;animation-delay:-1ms;-webkit-animation-duration:1ms;animation-duration:1ms;-webkit-animation-iteration-count:1;animation-iteration-count:1;-webkit-transition-delay:0s;transition-delay:0s;-webkit-transition-duration:0s;transition-duration:0s}}@-webkit-keyframes fa-beat{0%,90%{-webkit-transform:scale(1);transform:scale(1)}45%{-webkit-transform:scale(var(--fa-beat-scale,1.25));transform:scale(var(--fa-beat-scale,1.25))}}@keyframes fa-beat{0%,90%{-webkit-transform:scale(1);transform:scale(1)}45%{-webkit-transform:scale(var(--fa-beat-scale,1.25));transform:scale(var(--fa-beat-scale,1.25))}}@-webkit-keyframes fa-bounce{0%{-webkit-transform:scale(1,1) translateY(0);transform:scale(1,1) translateY(0)}10%{-webkit-transform:scale(var(--fa-bounce-start-scale-x,1.1),var(--fa-bounce-start-scale-y,.9)) translateY(0);transform:scale(var(--fa-bounce-start-scale-x,1.1),var(--fa-bounce-start-scale-y,.9)) translateY(0)}30%{-webkit-transform:scale(var(--fa-bounce-jump-scale-x,.9),var(--fa-bounce-jump-scale-y,1.1)) translateY(var(--fa-bounce-height,-.5em));transform:scale(var(--fa-bounce-jump-scale-x,.9),var(--fa-bounce-jump-scale-y,1.1)) translateY(var(--fa-bounce-height,-.5em))}50%{-webkit-transform:scale(var(--fa-bounce-land-scale-x,1.05),var(--fa-bounce-land-scale-y,.95)) translateY(0);transform:scale(var(--fa-bounce-land-scale-x,1.05),var(--fa-bounce-land-scale-y,.95)) translateY(0)}57%{-webkit-transform:scale(1,1) translateY(var(--fa-bounce-rebound,-.125em));transform:scale(1,1) translateY(var(--fa-bounce-rebound,-.125em))}64%{-webkit-transform:scale(1,1) translateY(0);transform:scale(1,1) translateY(0)}100%{-webkit-transform:scale(1,1) translateY(0);transform:scale(1,1) translateY(0)}}@keyframes fa-bounce{0%{-webkit-transform:scale(1,1) translateY(0);transform:scale(1,1) translateY(0)}10%{-webkit-transform:scale(var(--fa-bounce-start-scale-x,1.1),var(--fa-bounce-start-scale-y,.9)) translateY(0);transform:scale(var(--fa-bounce-start-scale-x,1.1),var(--fa-bounce-start-scale-y,.9)) translateY(0)}30%{-webkit-transform:scale(var(--fa-bounce-jump-scale-x,.9),var(--fa-bounce-jump-scale-y,1.1)) translateY(var(--fa-bounce-height,-.5em));transform:scale(var(--fa-bounce-jump-scale-x,.9),var(--fa-bounce-jump-scale-y,1.1)) translateY(var(--fa-bounce-height,-.5em))}50%{-webkit-transform:scale(var(--fa-bounce-land-scale-x,1.05),var(--fa-bounce-land-scale-y,.95)) translateY(0);transform:scale(var(--fa-bounce-land-scale-x,1.05),var(--fa-bounce-land-scale-y,.95)) translateY(0)}57%{-webkit-transform:scale(1,1) translateY(var(--fa-bounce-rebound,-.125em));transform:scale(1,1) translateY(var(--fa-bounce-rebound,-.125em))}64%{-webkit-transform:scale(1,1) translateY(0);transform:scale(1,1) translateY(0)}100%{-webkit-transform:scale(1,1) translateY(0);transform:scale(1,1) translateY(0)}}@-webkit-keyframes fa-fade{50%{opacity:var(--fa-fade-opacity,.4)}}@keyframes fa-fade{50%{opacity:var(--fa-fade-opacity,.4)}}@-webkit-keyframes fa-beat-fade{0%,100%{opacity:var(--fa-beat-fade-opacity,.4);-webkit-transform:scale(1);transform:scale(1)}50%{opacity:1;-webkit-transform:scale(var(--fa-beat-fade-scale,1.125));transform:scale(var(--fa-beat-fade-scale,1.125))}}@keyframes fa-beat-fade{0%,100%{opacity:var(--fa-beat-fade-opacity,.4);-webkit-transform:scale(1);transform:scale(1)}50%{opacity:1;-webkit-transform:scale(var(--fa-beat-fade-scale,1.125));transform:scale(var(--fa-beat-fade-scale,1.125))}}@-webkit-keyframes fa-flip{50%{-webkit-transform:rotate3d(var(--fa-flip-x,0),var(--fa-flip-y,1),var(--fa-flip-z,0),var(--fa-flip-angle,-180deg));transform:rotate3d(var(--fa-flip-x,0),var(--fa-flip-y,1),var(--fa-flip-z,0),var(--fa-flip-angle,-180deg))}}@keyframes fa-flip{50%{-webkit-transform:rotate3d(var(--fa-flip-x,0),var(--fa-flip-y,1),var(--fa-flip-z,0),var(--fa-flip-angle,-180deg));transform:rotate3d(var(--fa-flip-x,0),var(--fa-flip-y,1),var(--fa-flip-z,0),var(--fa-flip-angle,-180deg))}}@-webkit-keyframes fa-shake{0%{-webkit-transform:rotate(-15deg);transform:rotate(-15deg)}4%{-webkit-transform:rotate(15deg);transform:rotate(15deg)}24%,8%{-webkit-transform:rotate(-18deg);transform:rotate(-18deg)}12%,28%{-webkit-transform:rotate(18deg);transform:rotate(18deg)}16%{-webkit-transform:rotate(-22deg);transform:rotate(-22deg)}20%{-webkit-transform:rotate(22deg);transform:rotate(22deg)}32%{-webkit-transform:rotate(-12deg);transform:rotate(-12deg)}36%{-webkit-transform:rotate(12deg);transform:rotate(12deg)}100%,40%{-webkit-transform:rotate(0);transform:rotate(0)}}@keyframes fa-shake{0%{-webkit-transform:rotate(-15deg);transform:rotate(-15deg)}4%{-webkit-transform:rotate(15deg);transform:rotate(15deg)}24%,8%{-webkit-transform:rotate(-18deg);transform:rotate(-18deg)}12%,28%{-webkit-transform:rotate(18deg);transform:rotate(18deg)}16%{-webkit-transform:rotate(-22deg);transform:rotate(-22deg)}20%{-webkit-transform:rotate(22deg);transform:rotate(22deg)}32%{-webkit-transform:rotate(-12deg);transform:rotate(-12deg)}36%{-webkit-transform:rotate(12deg);transform:rotate(12deg)}100%,40%{-webkit-transform:rotate(0);transform:rotate(0)}}@-webkit-keyframes fa-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}@keyframes fa-spin{0%{-webkit-transform:rotate(0);transform:rotate(0)}100%{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}.fa-rotate-90{-webkit-transform:rotate(90deg);transform:rotate(90deg)}.fa-rotate-180{-webkit-transform:rotate(180deg);transform:rotate(180deg)}.fa-rotate-270{-webkit-transform:rotate(270deg);transform:rotate(270deg)}.fa-flip-horizontal{-webkit-transform:scale(-1,1);transform:scale(-1,1)}.fa-flip-vertical{-webkit-transform:scale(1,-1);transform:scale(1,-1)}.fa-flip-both,.fa-flip-horizontal.fa-flip-vertical{-webkit-transform:scale(-1,-1);transform:scale(-1,-1)}.fa-rotate-by{-webkit-transform:rotate(var(--fa-rotate-angle,none));transform:rotate(var(--fa-rotate-angle,none))}.fa-stack{display:inline-block;vertical-align:middle;height:2em;position:relative;width:2.5em}.fa-stack-1x,.fa-stack-2x{bottom:0;left:0;margin:auto;position:absolute;right:0;top:0;z-index:var(--fa-stack-z-index,auto)}.svg-inline--fa.fa-stack-1x{height:1em;width:1.25em}.svg-inline--fa.fa-stack-2x{height:2em;width:2.5em}.fa-inverse{color:var(--fa-inverse,#fff)}.fa-sr-only,.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.fa-sr-only-focusable:not(:focus),.sr-only-focusable:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.svg-inline--fa .fa-primary{fill:var(--fa-primary-color,currentColor);opacity:var(--fa-primary-opacity,1)}.svg-inline--fa .fa-secondary{fill:var(--fa-secondary-color,currentColor);opacity:var(--fa-secondary-opacity,.4)}.svg-inline--fa.fa-swap-opacity .fa-primary{opacity:var(--fa-secondary-opacity,.4)}.svg-inline--fa.fa-swap-opacity .fa-secondary{opacity:var(--fa-primary-opacity,1)}.svg-inline--fa mask .fa-primary,.svg-inline--fa mask .fa-secondary{fill:#000}.fa-duotone.fa-inverse,.fad.fa-inverse{color:var(--fa-inverse,#fff)}</style><link href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/theme.css" rel="stylesheet">
+<link href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/bootstrap.css" rel="stylesheet">
+<link href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/pydata-sphinx-theme.css" rel="stylesheet">
+
+  
+  <link href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/all.min.css" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" crossorigin="" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_static/vendor/fontawesome/6.5.1/webfonts/fa-solid-900.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin="" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_static/vendor/fontawesome/6.5.1/webfonts/fa-brands-400.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin="" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_static/vendor/fontawesome/6.5.1/webfonts/fa-regular-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/pygments.css">
+    <link rel="stylesheet" type="text/css" href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/sphinx-book-theme.css">
+    <link rel="stylesheet" type="text/css" href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/togglebutton.css">
+    <link rel="stylesheet" type="text/css" href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/copybutton.css">
+    <link rel="stylesheet" type="text/css" href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css">
+    <link rel="stylesheet" type="text/css" href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/sphinx-thebe.css">
+    <link rel="stylesheet" type="text/css" href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/sphinx-design.min.css">
+    <link rel="stylesheet" type="text/css" href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/style.css">
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/bootstrap.js.download">
+<link rel="preload" as="script" href="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/pydata-sphinx-theme.js.download">
+  <script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/all.min.js.download"></script>
+
+    <script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/documentation_options.js.download"></script>
+    <script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/doctools.js.download"></script>
+    <script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/sphinx_highlight.js.download"></script>
+    <script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/clipboard.min.js.download"></script>
+    <script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/copybutton.js.download"></script>
+    <script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/sphinx-book-theme.js.download"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/togglebutton.js.download"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/design-tabs.js.download"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/sphinx-thebe.js.download"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/!index';</script>
+    <link rel="icon" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_static/favicon.ico">
+    <link rel="index" title="Index" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/genindex.html">
+    <link rel="search" title="Search" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/search.html">
+    <link rel="next" title="Lesson 3 - Data structures" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/3_Lesson_3_-_Data_structures/%21index.html">
+    <link rel="prev" title="Lesson 1 - Basics" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/1_Lesson_1_-_Basics/%21index.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="docsearch:language" content="en">
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="" data-new-gr-c-s-check-loaded="14.1186.0" data-gr-ext-installed="" class="scrolled" data-new-gr-c-s-loaded="14.1186.0">
+
+  
+  
+  <a id="pst-skip-link" class="skip-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#main-content">Skip to main content</a>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top" style="display: none;">
+    <svg class="svg-inline--fa fa-arrow-up" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="arrow-up" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg=""><path fill="currentColor" d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"></path></svg><!-- <i class="fa-solid fa-arrow-up"></i> Font Awesome fontawesome.com -->
+    Back to top
+  </button>
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__primary" id="__primary">
+  <label class="overlay overlay-primary" for="__primary"></label>
+  
+  <input type="checkbox" class="sidebar-toggle" name="__secondary" id="__secondary">
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center" action="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/search.html" method="get">
+  <svg class="svg-inline--fa fa-magnifying-glass" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="magnifying-glass" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg><!-- <i class="fa-solid fa-magnifying-glass"></i> Font Awesome fontawesome.com -->
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar noprint">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar noprint">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+
+<a class="navbar-brand logo" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/tudelft.png" class="logo__image only-light" alt="Rhino Grasshopper Open Access Education - Home">
+    <script>document.write(`<img src="../../../_static/tudelft-dark.png" class="logo__image only-dark" alt="Rhino Grasshopper Open Access Education - Home"/>`);</script><img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/tudelft-dark.png" class="logo__image only-dark" alt="Rhino Grasshopper Open Access Education - Home">
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn navbar-btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script>
+   <button class="btn navbar-btn search-button-field search-button__button" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip" data-bs-original-title="Search">
+    <svg class="svg-inline--fa fa-magnifying-glass" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="magnifying-glass" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg><!-- <i class="fa-solid fa-magnifying-glass"></i> Font Awesome fontawesome.com -->
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ </div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/intro.html">
+                    Computational Design for (Industrial) Designers using Rhino Grasshopper
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/%21index.html">Lessons</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-1"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/1_Lesson_1_-_Basics/%21index.html">Lesson 1 - Basics</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#">Lesson 2 - Curves and lists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/3_Lesson_3_-_Data_structures/%21index.html">Lesson 3 - Data structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/4_Lesson_4_-_Surfaces/%21index.html">Lesson 4 - Surfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/5_Lesson_5_-_Meshes/%21index.html">Lesson 5 - Meshes</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/2_Knowledge_base/%21index.html">Knowledge Base</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-2"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/2_Knowledge_base/Personalized_fit/%21index.html">Personalized fit</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-3"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/2_Knowledge_base/Personalized_fit/Human_3D_Shape_Data_and_Models/%21index.html">Human 3D Shape Data and Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/2_Knowledge_base/Personalized_fit/Data-Driven_Personalized_Design/%21index.html">Data-Driven Personalized Design</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/2_Knowledge_base/Digital_fabrication/%21index.html">Digital Fabrication</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-4"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/2_Knowledge_base/Digital_fabrication/Laser_cutting/%21index.html">Generating Laser Cutting Files with Grasshopper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/2_Knowledge_base/Digital_fabrication/3D_Printing/%21index.html">Generating 3D printing files (G-code) with Grasshopper</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/2_Knowledge_base/Generative_Design/%21index.html">Generative Design</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-5"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/2_Knowledge_base/Generative_Design/Generative_Form_Finding/%21index.html">Generative Form Finding with Kangaroo Physics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/%21index.html">Inspiration &amp; Further Reading</a><input class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-6"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/%21index.html">Graduation Projects</a><input class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-7"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Instrumentation/%21index.html">Instrumentation - Capturing Anthropometric Data</a><input class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-8"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Instrumentation/Low-cost_3D_Foot_Scanner/%21index.html">Development of a low-cost 3D foot scanner</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Wearables_etc/%21index.html">Wearables, body protection, and fashion</a><input class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-9"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Wearables_etc/Sunglasses/%21index.html">Design of customizable sunglasses based on additive manufacturing techniques</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Wearables_etc/Multi-Sports_Helmet/%21index.html">Designing a multi-sports helmet based on 3D ergonomic data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Wearables_etc/Bra/%21index.html">A custom fit parametric bra based on 3D body scanning technologies</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Orthoses_and_Prostheses/%21index.html">Orthoses and Prostheses</a><input class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-10"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Orthoses_and_Prostheses/Medical_Hand_Splint/%21index.html">A medical jewel, the hand splint</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Orthoses_and_Prostheses/Prosthetic_Socket/%21index.html">Design of a 3D printed prosthetic socket that accommodates pediatric growth</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Orthoses_and_Prostheses/Ankle_Foot_Orthosis/%21index.html">Application of mechanical metamaterials in a parametric, 3D printed ankle foot orthosis</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Generative_%26_Computational/%21index.html">Generative Data-driven Design &amp; Computational Simulation</a><input class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-11"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Generative_%26_Computational/Smart_Pillow/%21index.html">The making of a smart pillow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.1_Graduation_Projects/Generative_%26_Computational/Animated_Textiles/%21index.html">Exploring Animated Textiles Using Pneumatic Actuators</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/3_Inspiration_%26_Further_Reading/3.2_External_Links/%21index.html">External resources</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/4_Troubleshooting/%21index.html">Troubleshooting</a><input class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-12"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/4_Troubleshooting/Troubleshooting_Rhino/%21index.html">Troubleshooting in Rhino</a><input class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-13"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/4_Troubleshooting/Troubleshooting_Rhino/No_Lines/%21index.html">Curves not visible in Rhino</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/4_Troubleshooting/Troubleshooting_Rhino/Creating_3D_4_Fab/%21index.html">Creating a 3D model for fabrication</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/4_Troubleshooting/Troubleshooting_Grasshopper/%21index.html">Troubleshooting in Grasshopper</a><input class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" type="checkbox"><label class="toctree-toggle" for="toctree-checkbox-14"><svg class="svg-inline--fa fa-chevron-down" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="chevron-down" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg><!-- <i class="fa-solid fa-chevron-down"></i> Font Awesome fontawesome.com --></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/4_Troubleshooting/Troubleshooting_Grasshopper/Icon-Text/%21index.html">Component appearance: icons and (input/output) texts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/4_Troubleshooting/Troubleshooting_Grasshopper/Bifocals/%21index.html">Bifocals: Add components names</a></li>
+<li class="toctree-l3"><a class="reference internal" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/4_Troubleshooting/Troubleshooting_Grasshopper/Colours%26Errors/%21index.html">Understanding component colours and error messages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article noprint">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" data-bs-placement="bottom" data-bs-toggle="tooltip" aria-label="Toggle primary sidebar" data-bs-original-title="Toggle primary sidebar">
+  <svg class="svg-inline--fa fa-bars" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="bars" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"></path></svg><!-- <span class="fa-solid fa-bars"></span> Font Awesome fontawesome.com -->
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <svg class="svg-inline--fa fa-gitlab" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="gitlab" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M503.5 204.6L502.8 202.8L433.1 21.02C431.7 17.45 429.2 14.43 425.9 12.38C423.5 10.83 420.8 9.865 417.9 9.57C415 9.275 412.2 9.653 409.5 10.68C406.8 11.7 404.4 13.34 402.4 15.46C400.5 17.58 399.1 20.13 398.3 22.9L351.3 166.9H160.8L113.7 22.9C112.9 20.13 111.5 17.59 109.6 15.47C107.6 13.35 105.2 11.72 102.5 10.7C99.86 9.675 96.98 9.295 94.12 9.587C91.26 9.878 88.51 10.83 86.08 12.38C82.84 14.43 80.33 17.45 78.92 21.02L9.267 202.8L8.543 204.6C-1.484 230.8-2.72 259.6 5.023 286.6C12.77 313.5 29.07 337.3 51.47 354.2L51.74 354.4L52.33 354.8L158.3 434.3L210.9 474L242.9 498.2C246.6 500.1 251.2 502.5 255.9 502.5C260.6 502.5 265.2 500.1 268.9 498.2L300.9 474L353.5 434.3L460.2 354.4L460.5 354.1C482.9 337.2 499.2 313.5 506.1 286.6C514.7 259.6 513.5 230.8 503.5 204.6z"></path></svg><!-- <i class="fab fa-gitlab"></i> Font Awesome fontawesome.com -->
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://gitlab.tudelft.nl/opentextbooks/rhino-grasshopper-course" target="_blank" class="btn btn-sm btn-source-repository-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" data-bs-original-title="Source repository">
+  
+
+<span class="btn__icon-container">
+  <svg class="svg-inline--fa fa-gitlab" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="gitlab" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M503.5 204.6L502.8 202.8L433.1 21.02C431.7 17.45 429.2 14.43 425.9 12.38C423.5 10.83 420.8 9.865 417.9 9.57C415 9.275 412.2 9.653 409.5 10.68C406.8 11.7 404.4 13.34 402.4 15.46C400.5 17.58 399.1 20.13 398.3 22.9L351.3 166.9H160.8L113.7 22.9C112.9 20.13 111.5 17.59 109.6 15.47C107.6 13.35 105.2 11.72 102.5 10.7C99.86 9.675 96.98 9.295 94.12 9.587C91.26 9.878 88.51 10.83 86.08 12.38C82.84 14.43 80.33 17.45 78.92 21.02L9.267 202.8L8.543 204.6C-1.484 230.8-2.72 259.6 5.023 286.6C12.77 313.5 29.07 337.3 51.47 354.2L51.74 354.4L52.33 354.8L158.3 434.3L210.9 474L242.9 498.2C246.6 500.1 251.2 502.5 255.9 502.5C260.6 502.5 265.2 500.1 268.9 498.2L300.9 474L353.5 434.3L460.2 354.4L460.5 354.1C482.9 337.2 499.2 313.5 506.1 286.6C514.7 259.6 513.5 230.8 503.5 204.6z"></path></svg><!-- <i class="fab fa-gitlab"></i> Font Awesome fontawesome.com -->
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://gitlab.tudelft.nl/opentextbooks/rhino-grasshopper-course/-/edit/Dev_version_2024-2025/book/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/!index.md" target="_blank" class="btn btn-sm btn-source-edit-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" data-bs-original-title="Suggest edit">
+  
+
+<span class="btn__icon-container">
+  <svg class="svg-inline--fa fa-pencil" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="pencil" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M410.3 231l11.3-11.3-33.9-33.9-62.1-62.1L291.7 89.8l-11.3 11.3-22.6 22.6L58.6 322.9c-10.4 10.4-18 23.3-22.2 37.4L1 480.7c-2.5 8.4-.2 17.5 6.1 23.7s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L387.7 253.7 410.3 231zM160 399.4l-9.1 22.7c-4 3.1-8.5 5.4-13.3 6.9L59.4 452l23-78.1c1.4-4.9 3.8-9.4 6.9-13.3l22.7-9.1v32c0 8.8 7.2 16 16 16h32zM362.7 18.7L348.3 33.2 325.7 55.8 314.3 67.1l33.9 33.9 62.1 62.1 33.9 33.9 11.3-11.3 22.6-22.6 14.5-14.5c25-25 25-65.5 0-90.5L453.3 18.7c-25-25-65.5-25-90.5 0zm-47.4 168l-144 144c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6l144-144c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6z"></path></svg><!-- <i class="fas fa-pencil-alt"></i> Font Awesome fontawesome.com -->
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <svg class="svg-inline--fa fa-download" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="download" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"></path></svg><!-- <i class="fas fa-download"></i> Font Awesome fontawesome.com -->
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_sources/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/!index.md" target="_blank" class="btn btn-sm btn-download-source-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" data-bs-original-title="Download source file">
+  
+
+<span class="btn__icon-container">
+  <svg class="svg-inline--fa fa-file" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="file" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg=""><path fill="currentColor" d="M0 64C0 28.7 28.7 0 64 0H224V128c0 17.7 14.3 32 32 32H384V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zm384 64H256V0L384 128z"></path></svg><!-- <i class="fas fa-file"></i> Font Awesome fontawesome.com -->
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()" class="btn btn-sm btn-download-pdf-button dropdown-item" data-bs-placement="left" data-bs-toggle="tooltip" data-bs-original-title="Print to PDF">
+  
+
+<span class="btn__icon-container">
+  <svg class="svg-inline--fa fa-file-pdf" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="file-pdf" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 144-208 0c-35.3 0-64 28.7-64 64l0 144-48 0c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128zM176 352l32 0c30.9 0 56 25.1 56 56s-25.1 56-56 56l-16 0 0 32c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-48 0-80c0-8.8 7.2-16 16-16zm32 80c13.3 0 24-10.7 24-24s-10.7-24-24-24l-16 0 0 48 16 0zm96-80l32 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-32 0c-8.8 0-16-7.2-16-16l0-128c0-8.8 7.2-16 16-16zm32 128c8.8 0 16-7.2 16-16l0-64c0-8.8-7.2-16-16-16l-16 0 0 96 16 0zm80-112c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 32 32 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 48c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-64 0-64z"></path></svg><!-- <i class="fas fa-file-pdf"></i> Font Awesome fontawesome.com -->
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()" class="btn btn-sm btn-fullscreen-button" data-bs-placement="bottom" data-bs-toggle="tooltip" aria-label="Fullscreen mode" data-bs-original-title="Fullscreen mode">
+  
+
+<span class="btn__icon-container">
+  <svg class="svg-inline--fa fa-expand" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="expand" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" d="M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z"></path></svg><!-- <i class="fas fa-expand"></i> Font Awesome fontawesome.com -->
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="theme-switch nav-link" data-mode="light"><i class="fa-solid fa-sun fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="dark"><i class="fa-solid fa-moon fa-lg"></i></span>
+    <span class="theme-switch nav-link" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg"></i></span>
+  </button>
+`);
+</script>
+  <button class="btn btn-sm navbar-btn theme-switch-button" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip" data-bs-original-title="light/dark">
+    <span class="theme-switch nav-link" data-mode="light"><svg class="svg-inline--fa fa-sun fa-lg" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="sun" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"></path></svg><!-- <i class="fa-solid fa-sun fa-lg"></i> Font Awesome fontawesome.com --></span>
+    <span class="theme-switch nav-link" data-mode="dark"><svg class="svg-inline--fa fa-moon fa-lg" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="moon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg=""><path fill="currentColor" d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path></svg><!-- <i class="fa-solid fa-moon fa-lg"></i> Font Awesome fontawesome.com --></span>
+    <span class="theme-switch nav-link" data-mode="auto"><svg class="svg-inline--fa fa-circle-half-stroke fa-lg" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="circle-half-stroke" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M448 256c0-106-86-192-192-192V448c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"></path></svg><!-- <i class="fa-solid fa-circle-half-stroke fa-lg"></i> Font Awesome fontawesome.com --></span>
+  </button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+  <button class="btn btn-sm navbar-btn search-button search-button__button" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip" data-bs-original-title="Search">
+    <svg class="svg-inline--fa fa-magnifying-glass fa-lg" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="magnifying-glass" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path></svg><!-- <i class="fa-solid fa-magnifying-glass fa-lg"></i> Font Awesome fontawesome.com -->
+  </button>
+
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary" data-bs-placement="bottom" data-bs-toggle="tooltip" aria-label="Toggle secondary sidebar" data-bs-original-title="Toggle secondary sidebar">
+    <svg class="svg-inline--fa fa-list" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="list" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M40 48C26.7 48 16 58.7 16 72v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V72c0-13.3-10.7-24-24-24H40zM192 64c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zM16 232v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V232c0-13.3-10.7-24-24-24H40c-13.3 0-24 10.7-24 24zM40 368c-13.3 0-24 10.7-24 24v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V392c0-13.3-10.7-24-24-24H40z"></path></svg><!-- <span class="fa-solid fa-list"></span> Font Awesome fontawesome.com -->
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lesson 2 - Curves and lists</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#introduction-2-min">👩‍🏫 2.1 Introduction (2 min)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#points-planes-and-curves-15-min">📑 2.2 Points, Planes and Curves (15 min)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#points-and-vectors-2-min">📑 2.2.1 Points and vectors (2 min)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#reference-planes-2-min">📑 2.2.2 Reference planes (2 min)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#curves-6-min">📑 2.2.4 Curves (6 min)</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#degree">Degree</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#control-points">Control points</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#closed-open-curves">Closed / open curves</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#polycurves">Polycurves</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#curve-parameters-40-min">📺 2.3 Curve parameters (40 min)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#lists-30-min">👩‍🏫🖱️ 2.4 Lists (30 min)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#lists-10-min">👩‍🏫2.4.1 Lists (10 min)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#exercise-building-a-dna-strain-20-min">🖱️2.4.2 Exercise: building a DNA strain (20 min)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#assignment-lesson-2-max-2-hours">💻 2.5 Assignment lesson 2 (max 2 hours)</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lesson-2-curves-and-lists">
+<h1>Lesson 2 - Curves and lists<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#lesson-2-curves-and-lists" title="Link to this heading">#</a></h1>
+<p class="tags"><span>Tags: </span><a class="reference external" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_tags/curves.html">Curves</a><span>, </span><a class="reference external" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_tags/lists.html">Lists</a></p>
+<div class="card">
+    <p><strong>Authors:</strong> Anne van den Dool<br>
+    <strong>Last Edited:</strong> 14/02/2024<br>
+    <strong>Edited by:</strong> Niels van Silfhout, Dieter van Dortmont</p>
+</div>
+<section id="introduction-2-min">
+<h2>👩‍🏫 2.1 Introduction (2 min)<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#introduction-2-min" title="Link to this heading">#</a></h2>
+<iframe width="560" height="315" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/_U0E-HZWIfw.html" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+</section>
+<hr class="docutils">
+<section id="points-planes-and-curves-15-min">
+<h2>📑 2.2 Points, Planes and Curves (15 min)<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#points-planes-and-curves-15-min" title="Link to this heading">#</a></h2>
+<div class="card">
+    <p><strong>📌 What:</strong> Explanation of points, planes and curves (reading and exercise)</p>
+    <p><strong>🙋 For Whom:</strong> Beginners in Rhino/Grasshopper</p>
+    <p><strong>⌛ Time:</strong> 15 minutes</p><br>
+    <p>In this section you will work with points, planes, curves and their anatomy. Points, planes and curves form the fundamental geometry you will need for every project. Understanding and using the anatomy of these geometries allows you to build fully parametric and generative models.</p>
+</div>
+<section id="points-and-vectors-2-min">
+<h3>📑 2.2.1 Points and vectors (2 min)<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#points-and-vectors-2-min" title="Link to this heading">#</a></h3>
+<p>A point is the most basic form of geometry. Both in Rhino and in Grasshopper, points are described by {x,y,z} coordinates.</p>
+<p>🖱️ In Rhino, you can create a point by selecting it from the toolbar, or by typing [<strong>point</strong>] in the command line. You can then select the location of the point, or type in the exact coordinates. A point is displayed as a white dot.</p>
+<p>🖱️ In Grasshopper there are multiple ways you could create a point. You could reference a point in Rhino with a [<strong>point</strong>] component, or you could use a [<strong>Construct Point</strong>] component to specify the coordinates with number sliders. A point is displayed as a small x.</p>
+<p>To move anything in Rhino, you can simply select it and use the Gumball. To move geometry to a new location in Grasshopper, you first need to create a vector. A vector describes the direction and the amount (amplitude) of the movement. Similar to points, vectors consists of an x, y and z value. There a multiple ways to create a vector in Grasshopper, for example with the [<strong>Vector XYZ</strong>] component. Vectors are not visualized in the Rhino viewport by default, but you can add a [<strong>Vector display</strong>] component to visualize them, as shown in the image below.</p>
+<p><img alt="2.2.1a_VectorDisplay.png" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.1a_VectorDisplay.png"></p>
+<p>You can also read out the result of you vector component by adding a [<strong>Panel</strong>] component. As you can see in the example below, the data for a point and a vector look the same in Grasshopper. This makes it easy to convert a point to a vector and vice versa.</p>
+<p>Also notice that the [<strong>Vector XYZ</strong>] component has a Length output. This will tell you the amount of movement, or amplitude of the vector. You can change the amplitude of any vector with the [<strong>Amplitude</strong>] component</p>
+<p><img alt="2.2.1b_PointVectorPanel.png" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.1b_PointVectorPanel.png"></p>
+</section>
+<section id="reference-planes-2-min">
+<h3>📑 2.2.2 Reference planes (2 min)<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#reference-planes-2-min" title="Link to this heading">#</a></h3>
+<p>Planes are flat and go on infinitely in two directions, making a local coordinate system. Planes are not real objects, they are used to create a coordinate system in 3D space. The world coordinate system in Rhino is described by three planes: the world XY (which is the grid that you see in Rhino), the world XZ and the world YZ. These planes can also be referenced in Grasshopper with the [<strong>XY Plane</strong>], [<strong>XZ Plane</strong>] and [<strong>YZ Plane</strong>] components. A custom plane can be created at any point and in any direction.</p>
+<p>Planes are very useful to position objects in Grasshopper. A plane in Grasshopper is described with a origin point and a normal direction. The normal direction is a vector that is perpendicular to the plane. The normal vector will tell you which side of the plane is up and which side is down. In the example below, you see a plane created with a [<strong>construct plane</strong>] component and a [<strong>panel</strong>] component. In the output panel, you can see that the origin point (O) of the plane is at {5,5,5} and the normal direction (Z) of the plane is {0,0,1}.</p>
+<div class="tip-nodropdown">
+    <strong>💡 Tip:</strong> After you add a [<strong>panel</strong>] component, you can double click it to add content or edit the content. To make sure the content is read as data instead of text, right click the panel and click on <strong>“Multiline Data”</strong>. More on this in paragraph 2.4.
+</div>
+<p><img alt="2.2.2a_ConstructPlane.png" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.2a_ConstructPlane.png"></p>
+<div class="exercise-container">
+    <div class="tip-details">
+        <summary class="exercise-summary">
+            <strong>🖱️ Exercise (5 min)</strong>
+        </summary>
+        <div class="tip-div">
+            <p>Use Grasshopper to create a plane parallel to the world YZ plane, with an origin point that is located at 5mm in the z direction, 4mm in the x direction and 1mm in the y direction.</p>
+<p><img alt="2.2.3b_PlaneExercise" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.3b_PlaneExercise.png">
+</p><div class="solution-container">
+<details class="tip-details" open="">
+<summary class="exercise-summary">
+<strong> Solution</strong>
+</summary>
+<div class="tip-div">
+<p class="tip-p">
+<img alt="Gitlab" class="tip-img" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.3a_PlaneSolution.png">
+</p></div>
+</details>
+</div>
+</div>
+</div><p></p>
+</div>
+</section>
+<section id="curves-6-min">
+<h3>📑 2.2.4 Curves (6 min)<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#curves-6-min" title="Link to this heading">#</a></h3>
+<p>A curve is a path between two or more points. You can extract a lot of useful information from just this simple geometry.</p>
+<p>Say we have six points in Rhino and we connect them with straight lines. This is called a <strong>Polyline</strong>. A polyline has straight segments that are joined together. 🖱️Create a polyline in Rhino by selecting it from the toolbar on the left or by typing [<strong>Polyline</strong>] in the command line.</p>
+<p><img alt="2.2.4a_PolylineRhino.gif" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.4a_PolylineRhino.gif"></p>
+<p>This polyline has a start and an end point, which you can find with the [<strong>CrvStart</strong>] and [<strong>CrvEnd</strong>] commands in Rhino, or with the [<strong>Endpoints</strong>] component in Grasshopper.</p>
+<p><img alt="2.2.4b_Endpoints.png" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.4b_Endpoints.png"></p>
+<p>A curve also has a direction, moving through the curve from the start to the end point. You can visualize and change the direction of a curve in Rhino with the [<strong>Dir</strong>] command. When you select the curve you see the direction moves from start to end, but the angle is different in each section of the polyline.</p>
+<p><img alt="2.2.4c_CurveDirection.png" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.4c_CurveDirection.png"></p>
+<p>Instead of a polyline with straight segments, we could also use the same points to create a curve with bends. For example with the [<strong>Curve</strong>] command. Notice that you can set the curvature <strong>degree</strong> in the command line. In the example below, the degree was set to 3.</p>
+<p>🖱️Create a couple of curves in Rhino with different curvature degrees to see its effect.</p>
+<p><img alt="2.2.4d_CurvatureDegree.gif" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.4d_CurvatureDegree.gif"></p>
+<p>The type of curve that Rhino uses is called a NURBS curve. This stands for Non-Uniform Rational B-Splines. To work with NURBS curves, you need to understand two properties that define these curves: curvature degree and control points.</p>
+<section id="degree">
+<h4>Degree<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#degree" title="Link to this heading">#</a></h4>
+<p>The degree of a curve is a whole number, usually between 1 and 5.  A line or polyline is a first degree curve. The degree of the curve determines the range of influence the control points have on a curve; where the higher the degree, the larger the range. This means that in a first degree curve, the direction of the curve is determined by the starting point and the first point. In a second degree curve, the direction is determined by the start, the first and the second point. In a third degree curve, the direction is determined by the start, the first, second and third point. And so on. The curvature degree can never be lower than the number of control points, this will result in an error. To change the curvature degree after creating a curve, use the [<strong>Rebuild</strong>] command.</p>
+<p><img alt="2.2.4e_DegreeCurves.png" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.4e_DegreeCurves.png"></p>
+</section>
+<section id="control-points">
+<h4>Control points<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#control-points" title="Link to this heading">#</a></h4>
+<p>The control points are a list of at least the degree+1 points. You can use the control points to manipulate the shape of the curve. To switch on control points, press <strong>F10</strong> or use the [<strong>PointsOn</strong>] command in Rhino. You will also see them when you select a curve.</p>
+</section>
+<section id="closed-open-curves">
+<h4>Closed / open curves<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#closed-open-curves" title="Link to this heading">#</a></h4>
+<p>A curve with a start and end point is called an open curve. If the start and end are the same point, we call this a closed curve (Rhino) or a periodic curve (Grasshopper). For example, circles and ellipses are closed curves. The start point on a closed curve is called the <strong>seam point</strong>.</p>
+</section>
+<section id="polycurves">
+<h4>Polycurves<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#polycurves" title="Link to this heading">#</a></h4>
+<p>Just like you can combine straight lines into a polyline, you can [<strong>join</strong>] curves into a polycurve. A polycurve is made up out of segments, which you can separate again by using the [<strong>Explode</strong>] command. In the example below, two curves are created with the [<strong>Control Point Curve</strong>] command, using <strong>Osnap</strong> to align them to the points.</p>
+<p><img alt="2.2.4f_Polycurve.gif" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.2.4f_Polycurve.gif"></p>
+</section>
+</section>
+</section>
+<hr class="docutils">
+<section id="curve-parameters-40-min">
+<h2>📺 2.3 Curve parameters (40 min)<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#curve-parameters-40-min" title="Link to this heading">#</a></h2>
+<div class="card">
+    <p><strong>📌 What:</strong> Working with curve parameters (tutorial)</p>
+    <p><strong>🙋 For Whom:</strong> Beginners in Rhino/Grasshopper</p>
+    <p><strong>⌛ Time:</strong> 40 minutes</p>
+</div>
+<div class="tutorial-container">
+    <div class="tip-details">
+        <summary class="tutorial-summary">
+            <strong>📺 Tutorial</strong>
+        </summary>
+        <div class="tip-div">
+            <iframe width="560" height="315" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/xEMRruaWmng.html" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+            <div class="tip-nodropdown">
+                <strong>💡 Tip:</strong> In this Grasshopper file, the points that were selected in Rhino are internalized into the Grasshopper script. This way you can open this Grasshopper script without having to re-link the points in Rhino. You can internalize data by right clicking on the component that is linked to Rhino and selecting “internalise data”.
+            </div>
+            <div class="tutorial-container">
+                <details class="tip-details">
+                    <summary class="tutorial-summary">
+                        <strong> Download the final file here</strong>
+                    </summary>
+                    <div class="tip-div">
+<p><a class="reference download internal" download="" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_downloads/e22d2d51f367c24b25657fd1da136ce5/Lesson_2_-Wheel.gh"><span class="xref download myst">Download Grasshopper file</span></a>
+</p></div>
+</details>
+</div>
+</div>
+</div><p></p>
+</div>
+</section>
+<section id="lists-30-min">
+<h2>👩‍🏫🖱️ 2.4 Lists (30 min)<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#lists-30-min" title="Link to this heading">#</a></h2>
+<div class="card">
+    <p><strong>📌 What:</strong> Introduction to list data structures (video), Building a list (exercise)</p>
+    <p><strong>🙋 For Whom:</strong> Beginner to intermediate level</p>
+    <p><strong>⌛ Time:</strong> 30 min (10 min video + 20 min exercise)</p>
+</div>
+<section id="lists-10-min">
+<h3>👩‍🏫2.4.1 Lists (10 min)<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#lists-10-min" title="Link to this heading">#</a></h3>
+<iframe width="560" height="315" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/0Upvg2w25qI.html" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+<hr class="docutils">
+<div class="dropdown-container">
+    <details class="dropdown-details">
+        <summary class="dropdown-summary">
+            <strong>Download example files and slides here</strong>
+        </summary>
+        <div class="dropdown-div">
+            <p class="dropdown-p">
+</p><p><a class="reference download internal" download="" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_downloads/e22d2d51f367c24b25657fd1da136ce5/Lesson_2_-Wheel.gh"><span class="xref download myst">Example files</span></a><br>
+<a class="reference download internal" download="" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_downloads/35d2f588e7240f7385fe67ce567cbedb/Lesson_2_video_slideshow.pdf"><span class="xref download myst">Download Slides PDF</span></a>
+</p></div>
+</details><p></p>
+</div>
+</section>
+<section id="exercise-building-a-dna-strain-20-min">
+<h3>🖱️2.4.2 Exercise: building a DNA strain (20 min)<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#exercise-building-a-dna-strain-20-min" title="Link to this heading">#</a></h3>
+<div class="exercise-container">
+    <div class="tip-details">
+        <summary class="exercise-summary">
+            <strong>🖱️ Exercise DNA</strong>
+        </summary>
+        <div class="tip-div">
+            <p>Build a strain of DNA. You can use the script provided here as a starting point.</p>
+            <div class="image-container">
+            <img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.4.2a_DNAStrain.png" alt="Gitlab" class="tip-img">
+            </div>
+            <div class="solution-container">
+                <details class="tip-details">
+                    <summary class="exercise-summary">
+                        <strong> Starting files</strong>
+                    </summary>
+                    <div class="tip-div">
+                        <p class="tip-p">
+</p><p><a class="reference download internal" download="" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_downloads/0819a4e0ec33ed8f74c5b2c41ce074c2/Lesson_2_-_DNA_strain_starting_file.gh"><span class="xref download myst">Starting files</span></a><br>
+</p></div>
+</details>
+</div>
+<div class="solution-container">
+<details class="tip-details">
+<summary class="exercise-summary">
+<strong> Solution</strong>
+</summary>
+<div class="tip-div">
+<p class="tip-p">
+<img alt="Gitlab" class="tip-img" src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.4.2b_DNAStrainSolution_V2.png">
+</p></div>
+</details>
+</div>
+</div>
+</div><p></p>
+</div>
+</section>
+</section>
+<hr class="docutils">
+<section id="assignment-lesson-2-max-2-hours">
+<h2>💻 2.5 Assignment lesson 2 (max 2 hours)<a class="headerlink" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#assignment-lesson-2-max-2-hours" title="Link to this heading">#</a></h2>
+<div class="assignment-container">
+    <div class="tip-details">
+        <summary class="assignment-summary">
+            <strong>💻 Assignment </strong>
+        </summary>
+        <div class="tip-div">
+            <img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.5a_Assignment2.png" alt="Gitlab" class="tip-img">
+            <div class="card">
+                <p>💻 Create a chain with alternating links. The curve should be imported from Rhino, the rest of the assignment is done in Grasshopper. You can use the grasshopper file below as a starting point. Take a few hours to see what you can create, but do not spend to much time on this assignment.</p>
+            </div>
+            <div class="assignment-container">
+                <details class="tip-details">
+                    <summary class="assignment-summary">
+                        <strong>Starting files</strong>
+                    </summary>
+                    <div class="tip-div">
+                        <p class="tip-p">
+</p><p><a class="reference download internal" download="" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/_downloads/dfb79a8dab2b553822e39a6b2759ba75/Lesson_2_-_assignment_starting_file.gh"><span class="xref download myst">Starting files</span></a><br>
+</p></div>
+</details>
+</div>
+</div>
+</div><p></p>
+</div>
+<div class="tip-details">
+    <summary class="showcase-summary">
+        <strong>🎓Student Showcase:</strong> Check out the student showcase to see what other students made for this assignment
+    </summary>
+    <div class="tip-div">
+    <details class="showcase-details" open="">
+        <summary class="showcase-summary">
+            <strong>🎓2022</strong>
+        </summary>
+        <div class="gallery">
+            <img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/1.jpeg">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/10.png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/11.jpeg">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/12.png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/3.png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/4.PNG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/5.png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/6.png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/7.png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/8.jpg">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/9.jpg">
+        </div>
+        <p style="text-align: center; color: #888; font-style: italic; padding-top: 20px;">With permission from students year 2022</p>
+    </details>
+    <details class="showcase-details" open="">
+        <summary class="showcase-summary">
+            <strong>🎓2021</strong>
+        </summary>
+        <div class="gallery">
+            <img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/1.jpg">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/10(1).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/11.png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/12.JPG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/13.jpg">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2.jpg">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/3(1).PNG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/4.jpg">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/5(1).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/6(1).PNG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/7(1).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/8(1).jpg">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/9.PNG">
+        </div>
+        <p style="text-align: center; color: #888; font-style: italic; padding-top: 20px;">With permission from students year 2021</p>
+    </details>
+    <details class="showcase-details" open="">
+        <summary class="showcase-summary">
+            <strong>🎓2020</strong>
+        </summary>
+        <div class="gallery">
+            <img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/1.PNG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/10.JPG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/11(1).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/12(1).PNG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/13.png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/14.png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2(1).JPG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/3(2).PNG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/4(1).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/5(2).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/6(2).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/7(2).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/8.PNG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/9(1).PNG">
+        </div>
+        <p style="text-align: center; color: #888; font-style: italic; padding-top: 20px;">With permission from students year 2020</p>
+    </details>
+    <details class="showcase-details" open="">
+        <summary class="showcase-summary">
+            <strong>🎓2019</strong>
+        </summary>
+        <div class="gallery">
+            <img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/1(1).JPG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/2(2).JPG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/3(3).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/4(2).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/5(3).png">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/6(3).PNG">
+<img src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/7(3).PNG">
+        </div>
+        <p style="text-align: center; color: #888; font-style: italic; padding-top: 20px;">With permission from students year 2019</p>
+    </details></div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer">
+                  
+<div class="prev-next-area">
+    <a class="left-prev" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/1_Lesson_1_-_Basics/%21index.html" title="previous page">
+      <svg class="svg-inline--fa fa-angle-left" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="angle-left" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" data-fa-i2svg=""><path fill="currentColor" d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path></svg><!-- <i class="fa-solid fa-angle-left"></i> Font Awesome fontawesome.com -->
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lesson 1 - Basics</p>
+      </div>
+    </a>
+    <a class="right-next" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/3_Lesson_3_-_Data_structures/%21index.html" title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Lesson 3 - Data structures</p>
+      </div>
+      <svg class="svg-inline--fa fa-angle-right" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="angle-right" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" data-fa-i2svg=""><path fill="currentColor" d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"></path></svg><!-- <i class="fa-solid fa-angle-right"></i> Font Awesome fontawesome.com -->
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc noprint"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <svg class="svg-inline--fa fa-list" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="list" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-fa-i2svg=""><path fill="currentColor" d="M40 48C26.7 48 16 58.7 16 72v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V72c0-13.3-10.7-24-24-24H40zM192 64c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zM16 232v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V232c0-13.3-10.7-24-24-24H40c-13.3 0-24 10.7-24 24zM40 368c-13.3 0-24 10.7-24 24v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V392c0-13.3-10.7-24-24-24H40z"></path></svg><!-- <i class="fa-solid fa-list"></i> Font Awesome fontawesome.com --> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#introduction-2-min">👩‍🏫 2.1 Introduction (2 min)</a></li>
+<li class="toc-h2 nav-item toc-entry active"><a class="reference internal nav-link active" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#points-planes-and-curves-15-min">📑 2.2 Points, Planes and Curves (15 min)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#points-and-vectors-2-min">📑 2.2.1 Points and vectors (2 min)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#reference-planes-2-min">📑 2.2.2 Reference planes (2 min)</a></li>
+<li class="toc-h3 nav-item toc-entry active"><a class="reference internal nav-link active" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#curves-6-min">📑 2.2.4 Curves (6 min)</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#degree">Degree</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#control-points">Control points</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#closed-open-curves">Closed / open curves</a></li>
+<li class="toc-h4 nav-item toc-entry active"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#polycurves">Polycurves</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#curve-parameters-40-min">📺 2.3 Curve parameters (40 min)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#lists-30-min">👩‍🏫🖱️ 2.4 Lists (30 min)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#lists-10-min">👩‍🏫2.4.1 Lists (10 min)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#exercise-building-a-dna-strain-20-min">🖱️2.4.2 Exercise: building a DNA strain (20 min)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="https://interactivetextbooks.tudelft.nl/rhino-grasshopper/Grasshopper_Rhino_course/1_Lessons/2_Lesson_2_-_Curves_and_lists/%21index.html#assignment-lesson-2-max-2-hours">💻 2.5 Assignment lesson 2 (max 2 hours)</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content noprint">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Faculty of Industrial Design Engineering
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright Delft University of Technology, CC BY 4.0.
+      <br>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/bootstrap.js.download"></script>
+<script src="./Lesson 2 - Curves and lists — Rhino Grasshopper Open Access Education_files/pydata-sphinx-theme.js.download"></script>
+
+  <footer class="bd-footer noprint">
+  </footer>
+  
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true"><template shadowrootmode="open"><style>
+      div.grammarly-desktop-integration {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select:none;
+        user-select:none;
+      }
+
+      div.grammarly-desktop-integration:before {
+        content: attr(data-content);
+      }
+    </style><div aria-label="grammarly-integration" role="group" tabindex="-1" class="grammarly-desktop-integration" data-content="{&quot;mode&quot;:&quot;full&quot;,&quot;isActive&quot;:true,&quot;isUserDisabled&quot;:false}"></div></template></grammarly-desktop-integration></html>
