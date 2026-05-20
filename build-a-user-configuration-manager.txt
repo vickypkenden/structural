@@ -1,0 +1,57 @@
+** start of main.py **
+
+test_settings = {
+
+}
+def add_setting(settings: dict, pair: tuple):
+    
+    if not isinstance(pair, tuple) or len(pair) != 2:
+        raise ValueError("pair must be a (key, value) tuple")
+    raw_key, raw_value = pair
+    key = str(raw_key).lower()
+    value = str(raw_value).lower()
+    if key in settings:
+        return f"Setting '{key}' already exists! Cannot add a new setting with this name."
+    settings[key] = value
+    return f"Setting '{key}' added with value '{value}' successfully!" 
+
+cfg = {}
+print(add_setting(cfg, ("Theme", "Dark")))
+print(add_setting(cfg, ("theme", "Light")))
+print(cfg)
+
+def update_setting(settings: dict, pair: tuple):
+    if not isinstance(pair, tuple) or len(pair) != 2:
+        raise ValueError("pair must be a (key, value) tuple")
+    raw_key, raw_value = pair
+    key = str(raw_key).lower()
+    value = str(raw_value).lower()
+
+    if key in settings:
+        settings[key] = value
+        return f"Setting '{key}' updated to '{value}' successfully!"
+    return f"Setting '{key}' does not exist! Cannot update a non-existing setting."
+
+def delete_setting(settings: dict, key):
+    
+    key_lc = str(key).lower()
+    if key_lc in settings:
+        del settings[key_lc]
+        return f"Setting '{key}' deleted successfully!"
+       
+    return f"Setting not found!"
+def view_settings(settings: dict):
+    if not settings:
+        return "No settings available."
+    lines = ["Current User Settings:"]
+    for k, v in settings.items():
+        lines.append(f"{str(k).capitalize()}: {v}")
+    return "\n".join(lines) + "\n"
+test_settings = {
+    "theme": "dark",
+    "notifications": "enabled",
+    "volume": "high"
+}
+
+** end of main.py **
+

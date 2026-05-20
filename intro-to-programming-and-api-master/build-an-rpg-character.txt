@@ -1,0 +1,43 @@
+** start of main.py **
+
+full_dot = '●'
+empty_dot = '○'
+
+def create_character(char_name,strength , intelligence, charisma):
+    #Name validations
+    if not isinstance (char_name, str):
+        return 'The character name should be a string'
+    if char_name == "":
+        return 'The character should have a name'
+    if len(char_name) > 10:
+        return 'The character name is too long'
+    if ' ' in char_name:
+        return 'The character name should not contain spaces'
+
+  #Stats type validation  
+    if not all (isinstance(s, int) for s in (strength, intelligence, charisma)):
+         return('All stats should be integers')
+  #Stats range validation       
+    if any(s < 1 for s in (strength, intelligence, charisma)):
+         return('All stats should be no less than 1')
+    if any(s > 4 for s in (strength,intelligence,charisma)):
+         return('All stats should be no more than 4')
+  #Total point validation
+    if (strength+intelligence+charisma) != 7 :
+        return('The character should start with 7 points')
+ #Build stat lines
+    def stat_line(label, value):
+        return f"{label}" + full_dot * value + empty_dot * (10 - value)
+    lines = [
+        char_name,
+        stat_line("STR ", strength),
+        stat_line("INT ", intelligence),
+        stat_line("CHA ", charisma)
+    ]
+    return "\n".join(lines)
+
+print (create_character('ren', 4, 2, 1))
+
+
+** end of main.py **
+
